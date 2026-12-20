@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>rs-inventory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="app" hidden>
+      <div class="app-inner">
+        <header class="top">
+            <div class="title-block">
+                <h1 class="title"><span class="glitch" data-text="INVENTORY">INVENTORY</span><span class="diamond"></span></h1>
+                <div class="card">
+                    <div class="avatar">
+                        <img id="avatar" alt="">
+                        <span class="online"></span>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-name"><span id="card-name">PLAYER</span><span class="card-job" id="card-job"></span></div>
+                        <div class="chips">
+                            <div class="chip">
+                                <i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg></i>
+                                <span>CASH</span><b id="card-cash">$0</b>
+                            </div>
+                            <div class="chip">
+                                <i><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></i>
+                                <span>BANK</span><b id="card-bank">$0</b>
+                            </div>
+                            <div class="chip">
+                                <i><svg viewBox="0 0 24 24"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/></svg></i>
+                                <span>ID</span><b id="card-id">0</b>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="top-right">
+                <div class="brand"><span class="diamond small"></span><span id="brand">RELLAX DEVELOPMENT</span></div>
+                <div class="close-hint"><span>CLOSE<br>INVENTORY</span><kbd>ESC</kbd></div>
+            </div>
+        </header>
+
+        <main class="columns">
+            <section class="panel" data-side="left">
+                <div class="panel-head">
+                    <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9 13h6"/></svg></div>
+                    <div class="ph-text"><h2>POCKETS</h2><p>Items on your character</p></div>
+                    <div class="weight">
+                        <div class="weight-text"><svg viewBox="0 0 24 24"><path d="M6 9h12l2 11H4L6 9z"/><path d="M9 9a3 3 0 0 1 6 0"/></svg><b id="left-weight">0.0</b><span>/ <span id="left-max">0.0</span> kg</span></div>
+                        <div class="weight-bar" id="left-bar"></div>
+                    </div>
+                </div>
+                <div class="grid pockets" id="left-grid"></div>
+
+                <div class="panel-head hotbar-head">
+                    <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg></div>
+                    <div class="ph-text"><h2>HOTBAR</h2><p>Quick access with keys 1 – 5</p></div>
+                </div>
+                <div class="grid hotbar" id="hotbar-grid"></div>
+            </section>
+
+            <section class="middle">
+                <div class="zone" id="zone-use">
+                    <svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-7a1.5 1.5 0 0 1 3 0V12"/><path d="M14 6.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 9.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L4 15.5a1.6 1.6 0 0 1 2.4-2l1.6 1.5"/></svg>
+                    <b>USE</b><small>DRAG HERE</small>
+                </div>
+                <div class="amount">
+                    <label for="amount">AMOUNT</label>
+                    <input id="amount" type="number" min="0" value="0" autocomplete="off">
+                </div>
+                <div class="zone" id="zone-give">
+                    <svg viewBox="0 0 24 24"><path d="M4 8h15l-4-4"/><path d="M20 16H5l4 4"/></svg>
+                    <b>GIVE</b><small>DRAG HERE</small>
+                </div>
+                <div class="middle-bottom">
+                    <button class="close-btn" id="close-btn" type="button" aria-label="Close">&times;</button>
+                    <span>CLOSE</span>
+                    <button class="help-btn" id="help-btn" type="button" aria-label="Controls">?</button>
+                </div>
+            </section>
+
+            <section class="panel" data-side="right">
+                <div class="panel-head">
+                    <div class="icon-box" id="right-icon"></div>
+                    <div class="ph-text"><h2 id="right-title">GROUND</h2><p id="right-sub">Items on the floor around you</p></div>
+                    <div class="weight" id="right-weight-box">
+                        <div class="weight-text"><svg viewBox="0 0 24 24"><path d="M6 9h12l2 11H4L6 9z"/><path d="M9 9a3 3 0 0 1 6 0"/></svg><b id="right-weight">0.0</b><span>/ <span id="right-max">0.0</span> kg</span></div>
+                        <div class="weight-bar" id="right-bar"></div>
+                    </div>
+                </div>
+                <div class="grid right" id="right-grid"></div>
+            </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="tooltip" class="tooltip" hidden></div>
+    <div id="context" class="context" hidden></div>
+    <div id="ghost" class="ghost" hidden></div>
+
+    <div id="help" class="modal" hidden>
+        <div class="modal-box">
+            <div class="modal-head"><h3>USEFUL CONTROLS</h3><button type="button" class="modal-x" data-close="help">&times;</button></div>
+            <div class="controls">
+                <div class="control"><span>Open item context menu</span><kbd>RMB</kbd></div>
+                <div class="control"><span>Fast use an item</span><kbd>ALT + LMB</kbd></div>
+                <div class="control"><span>Fast move a stack of items into another inventory</span><kbd>CTRL + LMB</kbd></div>
+                <div class="control"><span>Split item quantity into half</span><kbd>SHIFT + Drag</kbd></div>
+                <div class="control"><span>Fast move half a stack of items into another inventory</span><kbd>CTRL + SHIFT + LMB</kbd></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="players" class="modal" hidden>
+        <div class="modal-box small">
+            <div class="modal-head"><h3>GIVE TO</h3><button type="button" class="modal-x" data-close="players">&times;</button></div>
+            <div class="player-list" id="player-list"></div>
+        </div>
+    </div>
+
+    <div id="hud-hotbar" class="hud-hotbar"></div>
+    <div id="notifications" class="notifications"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
